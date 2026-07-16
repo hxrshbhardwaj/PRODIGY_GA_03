@@ -1,20 +1,13 @@
 import markovify
 
-text = """
-I love Python programming.
-Python is a powerful programming language.
-I enjoy learning artificial intelligence.
-Artificial intelligence is changing the world.
-Programming is fun and exciting.
-I love building projects with Python.
-Machine learning is a part of artificial intelligence.
-Python is great for machine learning and data science.
-I enjoy coding every day.
-Coding helps me solve problems.
-"""
+with open("data.txt", "r", encoding="utf-8") as f:
+    text = f.read()
 
-model = markovify.Text(text)
+model = markovify.NewlineText(text)
 
-for i in range(5):
-    sentence = model.make_sentence(tries=100)
-    print(sentence)
+print("Generated Sentences:\n")
+
+for i in range(10):
+    sentence = model.make_short_sentence(100)
+    if sentence:
+        print(f"{i+1}. {sentence}")
